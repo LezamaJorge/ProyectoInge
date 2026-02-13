@@ -29,6 +29,12 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'users.edit', 'display_name' => 'Editar Usuarios'],
             ['name' => 'users.delete', 'display_name' => 'Eliminar Usuarios'],
 
+            ['name' => 'estudiantes.view', 'display_name' => 'Ver Estudiantes'],
+            ['name' => 'estudiantes.create', 'display_name' => 'Crear Estudiantes'],
+            ['name' => 'estudiantes.edit', 'display_name' => 'Editar Estudiantes'],
+            ['name' => 'estudiantes.delete', 'display_name' => 'Eliminar Estudiantes'],
+            ['name' => 'estudiantes.export', 'display_name' => 'Exportar Estudiantes (Excel)'],
+
             ['name' => 'personas.view', 'display_name' => 'Ver Personas'],
             ['name' => 'personas.create', 'display_name' => 'Crear Personas'],
             ['name' => 'personas.edit', 'display_name' => 'Editar Personas'],
@@ -36,6 +42,12 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'personas.export', 'display_name' => 'Exportar Personas (Excel)'],
             ['name' => 'audit.view', 'display_name' => 'Ver Logs del Sistema'],
             ['name' => 'audit.export', 'display_name' => 'Exportar Logs del Sistema'],
+
+            ['name' => 'pais.view', 'display_name' => 'Ver Países'],
+            ['name' => 'pais.create', 'display_name' => 'Crear Países'],
+            ['name' => 'pais.edit', 'display_name' => 'Editar Países'],
+            ['name' => 'pais.delete', 'display_name' => 'Eliminar Países'],
+            ['name' => 'pais.export', 'display_name' => 'Exportar Países (Excel)'],
         ];
 
         foreach ($permissions as $permissionData) {

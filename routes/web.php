@@ -3,6 +3,8 @@
 use App\Livewire\Roles\RolesIndex;
 use App\Livewire\Users\UsersIndex;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EstudianteController;
+use App\Http\Controllers\PaisController;
 
 Route::view('/', 'welcome');
 
@@ -81,6 +83,73 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware('permission:personas.delete')
         ->delete('/personas/{persona}', [\App\Http\Controllers\PersonaController::class, 'destroy'])
         ->name('personas.destroy');
+
+    // Estudiantes CRUD
+
+    Route::middleware('permission:estudiantes.view')->group(function () {
+        Route::get('/estudiantes', [EstudianteController::class, 'index'])
+            ->name('estudiantes.index');
+    });
+
+    Route::resource('estudiantes', EstudianteController::class);
+
+    Route::middleware('permission:estudiantes.create')
+    ->get('/estudiantes/create', [\App\Http\Controllers\EstudianteController::class, 'create'])
+    ->name('estudiantes.create');
+
+    Route::middleware('permission:estudiantes.create')
+        ->post('/estudiantes', [\App\Http\Controllers\EstudianteController::class, 'store'])
+        ->name('estudiantes.store');
+
+    Route::middleware('permission:estudiantes.view')
+        ->get('/estudiantes/{estudiante}', [\App\Http\Controllers\EstudianteController::class, 'show'])
+        ->name('estudiantes.show');
+
+    Route::middleware('permission:estudiantes.edit')
+        ->get('/estudiantes/{estudiante}/edit', [\App\Http\Controllers\EstudianteController::class, 'edit'])
+        ->name('estudiantes.edit');
+
+    Route::middleware('permission:estudiantes.edit')
+        ->put('/estudiantes/{estudiante}', [\App\Http\Controllers\EstudianteController::class, 'update'])
+        ->name('estudiantes.update');
+
+    Route::middleware('permission:estudiantes.delete')
+        ->delete('/estudiantes/{estudiante}', [\App\Http\Controllers\EstudianteController::class, 'destroy'])
+        ->name('estudiantes.destroy');
+
+    // CRUD Pais
+
+   // CRUD Pais con permisos específicos
+Route::middleware(['auth'])->group(function () {
+    Route::get('/pais', [PaisController::class, 'index'])
+        ->name('pais.index')
+        ->middleware('permission:pais.view');
+    
+    Route::get('/pais/create', [PaisController::class, 'create'])
+        ->name('pais.create')
+        ->middleware('permission:pais.create');
+    
+    Route::post('/pais', [PaisController::class, 'store'])
+        ->name('pais.store')
+        ->middleware('permission:pais.create');
+    
+    Route::get('/pais/{pais}', [PaisController::class, 'show'])
+        ->name('pais.show')
+        ->middleware('permission:pais.view');
+    
+    Route::get('/pais/{pais}/edit', [PaisController::class, 'edit'])
+        ->name('pais.edit')
+        ->middleware('permission:pais.edit');
+    
+    Route::put('/pais/{pais}', [PaisController::class, 'update'])
+        ->name('pais.update')
+        ->middleware('permission:pais.edit');
+    
+    Route::delete('/pais/{pais}', [PaisController::class, 'destroy'])
+        ->name('pais.destroy')
+        ->middleware('permission:pais.delete');
+});
+
 });
 
 require __DIR__.'/auth.php';
